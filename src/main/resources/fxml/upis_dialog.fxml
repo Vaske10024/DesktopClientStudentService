@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.raflab.studsluzbadesktopclient.controllers.UpisDialogController"
+            prefWidth="820" prefHeight="520">
+    <top>
+        <VBox spacing="6">
+            <padding><Insets top="12" right="12" bottom="8" left="12"/></padding>
+            <Label text="Upis - izbor studijskog programa i predmeta"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Studijski program:"/>
+                <ComboBox fx:id="cbProgram" prefWidth="420"/>
+                <Label fx:id="lblStatus" text="" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="8">
+            <padding><Insets top="0" right="12" bottom="12" left="12"/></padding>
+
+            <Label text="Predmeti za upis (program + nepoloženi od ranije):"/>
+            <TableView fx:id="tblPredmeti" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colSel" text="Izaberi" prefWidth="90"/>
+                    <TableColumn fx:id="colSifra" text="Šifra" prefWidth="120"/>
+                    <TableColumn fx:id="colNaziv" text="Naziv" prefWidth="420"/>
+                    <TableColumn fx:id="colInfo" text="Izvor" prefWidth="140"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <padding><Insets top="8" right="12" bottom="12" left="12"/></padding>
+            <Button text="Otkaži" onAction="#onCancel"/>
+            <Button text="Potvrdi upis" onAction="#onOk"
+                    style="-fx-font-weight: bold;"/>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+
+<MenuBar xmlns:fx="http://javafx.com/fxml"
+         fx:controller="org.raflab.studsluzbadesktopclient.controllers.MenuBarController">
+    <menus>
+        <Menu text="Početna">
+            <items>
+                <MenuItem text="Welcome" onAction="#openHome"/>
+            </items>
+        </Menu>
+
+        <Menu text="Studenti">
+            <items>
+                <MenuItem text="Pretraga po broju indeksa" onAction="#openStudentsByIndex"/>
+                <MenuItem text="Pretraga po podacima" onAction="#openStudentsSearch"/>
+                <MenuItem text="Pretraga po srednjoj školi" onAction="#openStudentsBySrednja"/>
+
+                <SeparatorMenuItem/>
+
+                <!-- NOVO: Tabovi za kreiranje studenta + indekse -->
+                <MenuItem text="Novi student / Indeksi" onAction="#openStudentsAdmin"/>
+            </items>
+        </Menu>
+
+        <Menu text="Programi/Predmeti">
+            <items>
+                <MenuItem text="Pregled  dodavanje" onAction="#openPrograms"/>
+            </items>
+        </Menu>
+
+        <Menu text="Nastavnici">
+            <items>
+                <MenuItem text="Dodaj nastavnika" onAction="#openNastavniciTab"/>
+                <MenuItem text="Dodaj predmet" onAction="#openPredmetiTab"/>
+                <MenuItem text="Drži predmet (dodela)" onAction="#openDrziPredmetTab"/>
+            </items>
+        </Menu>
+
+        <Menu text="Ispiti">
+            <items>
+                <MenuItem text="Rokovi, ispiti, prijave" onAction="#openExams"/>
+            </items>
+        </Menu>
+
+        <Menu text="Izveštaji">
+            <items>
+                <MenuItem text="Prosek po predmetu" onAction="#openReports"/>
+            </items>
+        </Menu>
+    </menus>
+</MenuBar>

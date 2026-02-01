@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="ProsekPredmet"
+              pageWidth="595"
+              pageHeight="842"
+              columnWidth="515"
+              leftMargin="40"
+              rightMargin="40"
+              topMargin="30"
+              bottomMargin="30"
+              uuid="11111111-1111-1111-1111-111111111111">
+
+    <!-- ===== Styles ===== -->
+    <style name="Title" fontName="SansSerif" fontSize="16" isBold="true"/>
+    <style name="H1" fontName="SansSerif" fontSize="12" isBold="true"/>
+    <style name="Label" fontName="SansSerif" fontSize="9" isBold="true"/>
+    <style name="Text" fontName="SansSerif" fontSize="9"/>
+    <style name="Small" fontName="SansSerif" fontSize="8"/>
+
+    <!-- ===== Parameters (PRVO parametri) ===== -->
+    <parameter name="PREDMET_ID" class="java.lang.Long"/>
+    <parameter name="FROM_YEAR" class="java.lang.Integer"/>
+    <parameter name="TO_YEAR" class="java.lang.Integer"/>
+    <parameter name="PROSEK" class="java.lang.Double"/>
+
+    <parameter name="PREDMET_SIFRA" class="java.lang.String" isForPrompting="false"/>
+    <parameter name="PREDMET_NAZIV" class="java.lang.String" isForPrompting="false"/>
+
+    <!-- ===== Query string (OVDE sme da stoji) ===== -->
+    <queryString><![CDATA[]]></queryString>
+
+    <!-- ===== Fields (PA TEK ONDA fields) ===== -->
+    <field name="year" class="java.lang.Integer"/>
+    <field name="avg" class="java.lang.Double"/>
+
+    <!-- ===== Title ===== -->
+    <title>
+        <band height="86">
+            <textField>
+                <reportElement x="0" y="0" width="515" height="22" style="Title"/>
+                <textFieldExpression><![CDATA["Zapisnik: Prosek ocena po predmetu"]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="0" y="26" width="515" height="16" style="H1"/>
+                <textFieldExpression><![CDATA[
+                    "Predmet: " + String.valueOf($P{PREDMET_ID})
+                    + ($P{PREDMET_SIFRA} == null ? "" : (" • " + $P{PREDMET_SIFRA}))
+                    + ($P{PREDMET_NAZIV} == null ? "" : (" • " + $P{PREDMET_NAZIV}))
+                ]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="0" y="46" width="515" height="14" style="Small"/>
+                <textFieldExpression><![CDATA[
+                    "Raspon godina: " + String.valueOf($P{FROM_YEAR}) + " - " + String.valueOf($P{TO_YEAR})
+                    + "   •   Ukupan prosek: " + new java.text.DecimalFormat("#0.00").format($P{PROSEK})
+                ]]></textFieldExpression>
+            </textField>
+
+            <line>
+                <reportElement x="0" y="74" width="515" height="1" forecolor="#BBBBBB"/>
+            </line>
+        </band>
+    </title>
+
+    <!-- ===== Column header ===== -->
+    <columnHeader>
+        <band height="18">
+            <staticText>
+                <reportElement x="0" y="0" width="140" height="18" style="Label"/>
+                <text><![CDATA[Godina]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="140" y="0" width="140" height="18" style="Label"/>
+                <text><![CDATA[Prosek]]></text>
+            </staticText>
+            <line>
+                <reportElement x="0" y="17" width="515" height="1" forecolor="#BBBBBB"/>
+            </line>
+        </band>
+    </columnHeader>
+
+    <!-- ===== Detail ===== -->
+    <detail>
+        <band height="16">
+            <textField>
+                <reportElement x="0" y="0" width="140" height="14" style="Text"/>
+                <textFieldExpression><![CDATA[$F{year}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="140" y="0" width="140" height="14" style="Text"/>
+                <textFieldExpression><![CDATA[
+                    $F{avg} == null ? "" : new java.text.DecimalFormat("#0.00").format($F{avg})
+                ]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <!-- ===== Page footer ===== -->
+    <pageFooter>
+        <band height="18">
+            <textField>
+                <reportElement x="0" y="2" width="320" height="14" style="Small"/>
+                <textFieldExpression><![CDATA[
+                    "Generisano: " + new java.text.SimpleDateFormat("dd.MM.yyyy HH:mm").format(new java.util.Date())
+                ]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="320" y="2" width="195" height="14" style="Small" />
+                <textFieldExpression><![CDATA["Strana " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+</jasperReport>

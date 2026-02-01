@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<TabPane xmlns:fx="http://javafx.com/fxml"
+         fx:controller="org.raflab.studsluzbadesktopclient.controllers.StudentsAdminController"
+         prefWidth="1200" prefHeight="820">
+
+    <tabs>
+
+        <!-- ================= TAB 1: NOVI STUDENT ================= -->
+        <Tab text="Novi student" closable="false">
+            <content>
+                <ScrollPane fitToWidth="true">
+                    <content>
+                        <VBox spacing="12">
+                            <padding>
+                                <Insets top="12" right="12" bottom="12" left="12"/>
+                            </padding>
+
+                            <Label text="Kreiranje novog studenta"
+                                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+                            <Label text="(Obavezna polja su: ime, prezime, srednjeIme, datum rođenja, mesto prebivališta, državljanstvo, pol, adresa, fakultetski email)"/>
+
+                            <GridPane hgap="10" vgap="8">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="18"/>
+                                    <ColumnConstraints percentWidth="32"/>
+                                    <ColumnConstraints percentWidth="18"/>
+                                    <ColumnConstraints percentWidth="32"/>
+                                </columnConstraints>
+
+                                <Label text="Ime*:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <TextField fx:id="tfIme" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                <Label text="Prezime*:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                <TextField fx:id="tfPrezime" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                                <Label text="Srednje ime*:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <TextField fx:id="tfSrednjeIme" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                <Label text="JMBG:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                                <TextField fx:id="tfJmbg" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                                <Label text="Datum rođenja*:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <DatePicker fx:id="dpDatumRodjenja" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                <Label text="Pol* (M/Z):" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                                <ComboBox fx:id="cbPol" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                                <Label text="Mesto rođenja:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                <TextField fx:id="tfMestoRodjenja" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                                <Label text="Država rođenja:" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                                <TextField fx:id="tfDrzavaRodjenja" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+                                <Label text="Mesto prebivališta*:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                <TextField fx:id="tfMestoPrebivalista" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                                <Label text="Državljanstvo*:" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+                                <TextField fx:id="tfDrzavljanstvo" GridPane.rowIndex="4" GridPane.columnIndex="3"/>
+
+                                <Label text="Nacionalnost:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                                <TextField fx:id="tfNacionalnost" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                                <Label text="Adresa*:" GridPane.rowIndex="5" GridPane.columnIndex="2"/>
+                                <TextField fx:id="tfAdresa" GridPane.rowIndex="5" GridPane.columnIndex="3"/>
+
+                                <Label text="Tel. mobilni:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                                <TextField fx:id="tfTelMob" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                                <Label text="Tel. fiksni:" GridPane.rowIndex="6" GridPane.columnIndex="2"/>
+                                <TextField fx:id="tfTelFix" GridPane.rowIndex="6" GridPane.columnIndex="3"/>
+
+                                <Label text="Fakultetski email*:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                                <TextField fx:id="tfEmailFak" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+                                <Label text="Privatni email:" GridPane.rowIndex="7" GridPane.columnIndex="2"/>
+                                <TextField fx:id="tfEmailPriv" GridPane.rowIndex="7" GridPane.columnIndex="3"/>
+
+                                <Label text="Br. lične karte:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+                                <TextField fx:id="tfBrLk" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+
+                                <Label text="LK izdao:" GridPane.rowIndex="8" GridPane.columnIndex="2"/>
+                                <TextField fx:id="tfLkIzdao" GridPane.rowIndex="8" GridPane.columnIndex="3"/>
+
+                                <Label text="Mesto stanovanja:" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+                                <TextField fx:id="tfMestoStanovanja" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+
+                                <Label text="Adresa stanovanja:" GridPane.rowIndex="9" GridPane.columnIndex="2"/>
+                                <TextField fx:id="tfAdresaStanovanja" GridPane.rowIndex="9" GridPane.columnIndex="3"/>
+
+                            </GridPane>
+
+                            <HBox spacing="10">
+                                <Button text="Sačuvaj studenta" onAction="#onSaveStudent"/>
+                                <Button text="Reset" onAction="#onResetStudentForm"/>
+                            </HBox>
+
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </content>
+        </Tab>
+
+        <!-- ================= TAB 2: INDEKSI ================= -->
+        <Tab text="Indeksi" closable="false">
+            <content>
+                <BorderPane>
+                    <padding>
+                        <Insets top="12" right="12" bottom="12" left="12"/>
+                    </padding>
+
+                    <top>
+                        <HBox spacing="10">
+                            <Button text="Osveži listu studenata" onAction="#onRefreshStudents"/>
+                            <Label text="Filter:"/>
+                            <TextField fx:id="tfFilter" promptText="ime / prezime / email / jmbg" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </top>
+
+                    <center>
+                        <SplitPane dividerPositions="0.45">
+                            <VBox spacing="8">
+                                <Label text="Studenti (dupli klik učitava indekse):"
+                                       style="-fx-font-weight: bold;"/>
+                                <TableView fx:id="tblStudents" prefHeight="700">
+                                    <columns>
+                                        <TableColumn fx:id="colStudId" text="ID" prefWidth="90"/>
+                                        <TableColumn fx:id="colStudIme" text="Ime" prefWidth="160"/>
+                                        <TableColumn fx:id="colStudPrezime" text="Prezime" prefWidth="180"/>
+                                        <TableColumn fx:id="colStudEmail" text="Email" prefWidth="260"/>
+                                    </columns>
+                                </TableView>
+                            </VBox>
+
+                            <VBox spacing="8">
+                                <HBox spacing="10">
+                                    <Label text="Indeksi:" style="-fx-font-weight: bold;"/>
+                                    <Button fx:id="btnAddIndeks" text="Dodaj indeks" onAction="#onAddIndeks"/>
+                                </HBox>
+
+                                <TableView fx:id="tblIndeksi" prefHeight="700">
+                                    <columns>
+                                        <TableColumn fx:id="colIndeksId" text="ID" prefWidth="90"/>
+                                        <TableColumn fx:id="colIndeksLabel" text="Indeks" prefWidth="200"/>
+                                        <TableColumn fx:id="colIndeksFin" text="Fin." prefWidth="140"/>
+                                        <TableColumn fx:id="colIndeksAkt" text="Aktivan" prefWidth="90"/>
+                                        <TableColumn fx:id="colIndeksVaziOd" text="Važi od" prefWidth="140"/>
+                                    </columns>
+                                </TableView>
+
+                            </VBox>
+                        </SplitPane>
+                    </center>
+
+                </BorderPane>
+            </content>
+        </Tab>
+
+    </tabs>
+</TabPane>

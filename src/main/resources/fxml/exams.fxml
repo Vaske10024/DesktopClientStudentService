@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.raflab.studsluzbadesktopclient.controllers.ExamsController">
+
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <Label text="Ispiti" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <SplitPane dividerPositions="0.35">
+                <!-- LEVO: rokovi + ispiti -->
+                <VBox spacing="10">
+                    <TitledPane text="Ispitni rokovi" expanded="true">
+                        <VBox spacing="8">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <Label text="Početak:"/>
+                                <DatePicker fx:id="dpRokStart"/>
+                                <Label text="Kraj:"/>
+                                <DatePicker fx:id="dpRokEnd"/>
+                            </HBox>
+
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <Label text="Šk. godina ID (opciono):"/>
+                                <TextField fx:id="tfSgId" promptText="npr 1" prefWidth="100"/>
+                                <Button text="Kreiraj rok" onAction="#kreirajRok"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="Osveži" onAction="#reloadRokovi"/>
+                            </HBox>
+
+                            <ListView fx:id="lvRokovi" prefHeight="220"/>
+                        </VBox>
+                    </TitledPane>
+
+                    <TitledPane text="Ispiti u izabranom roku" expanded="true">
+                        <VBox spacing="8">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+
+                            <ListView fx:id="lvIspiti" prefHeight="240"/>
+                            <Label fx:id="lblIspitInfo" text="Izaberi ispit..." wrapText="true"/>
+                        </VBox>
+                    </TitledPane>
+                </VBox>
+
+                <!-- DESNO: tabovi za ispit -->
+                <TabPane fx:id="tpExams">
+                <Tab text="Kreiranje ispita" closable="false">
+                        <VBox spacing="10">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+
+                            <Label text="Kreiraj ispit u trenutno selektovanom roku"/>
+
+                            <GridPane hgap="10" vgap="8">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="25"/>
+                                    <ColumnConstraints percentWidth="75"/>
+                                </columnConstraints>
+
+                                <Label text="Drži predmet:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="cbDrziPredmet" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="380"/>
+
+                                <Label text="Datum:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <DatePicker fx:id="dpIspitDatum" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                <Label text="Vreme (H:mm):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <TextField fx:id="tfIspitVreme" promptText="npr 9:30" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                            </GridPane>
+
+                            <HBox spacing="8">
+                                <Button text="Kreiraj ispit" onAction="#kreirajIspit"/>
+                                <Button text="Zaključaj ispit" onAction="#zakljucajIspit"/>
+                            </HBox>
+
+                            <Separator/>
+                            <Label text="Napomena: kreiranje radi samo ako je selektovan rok levo."/>
+                        </VBox>
+                    </Tab>
+
+                    <Tab text="Prijave" closable="false">
+                        <VBox spacing="10">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+
+                            <HBox spacing="8">
+                                <Button text="Učitaj prijave" onAction="#refreshDetails"/>
+                                <Button text="Prijavi studenta" onAction="#prijaviStudenta"/>
+                                <Button text="Poništi prijavu" onAction="#ponistiPrijavu"/>
+                            </HBox>
+
+                            <TableView fx:id="tblPrijave" prefHeight="420">
+                                <columns>
+                                    <TableColumn fx:id="colPrijavaId" text="Prijava ID" prefWidth="90"/>
+                                    <TableColumn fx:id="colPrijavaIndeks" text="IndeksID" prefWidth="90"/>
+                                    <TableColumn fx:id="colPrijavaSp" text="SP" prefWidth="70"/>
+                                    <TableColumn fx:id="colPrijavaGod" text="God" prefWidth="60"/>
+                                    <TableColumn fx:id="colPrijavaBroj" text="Broj" prefWidth="70"/>
+                                    <TableColumn fx:id="colPrijavaIme" text="Ime" prefWidth="140"/>
+                                    <TableColumn fx:id="colPrijavaPrezime" text="Prezime" prefWidth="160"/>
+                                    <TableColumn fx:id="colPrijavaPred" text="Predispit" prefWidth="80"/>
+                                    <TableColumn fx:id="colPrijavaIspit" text="Ispit" prefWidth="70"/>
+                                    <TableColumn fx:id="colPrijavaUkupno" text="Ukupno" prefWidth="70"/>
+                                    <TableColumn fx:id="colPrijavaOcena" text="Ocena" prefWidth="60"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+
+                    <Tab text="Rezultati / Zapisnik" closable="false">
+                        <VBox spacing="10">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+
+                            <HBox spacing="8">
+                                <Button text="Učitaj rezultate" onAction="#ucitajRezultate"/>
+                                <Button text="Evidentiraj izlazak (POST /izlazak)" onAction="#evidentirajIzlazak"/>
+                                <Button text="Ažuriraj rezultat (PATCH /prijava/rezultat)" onAction="#azurirajRezultat"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="Štampaj zapisnik (PDF)" onAction="#stampajZapisnik"/>
+                            </HBox>
+
+                            <TableView fx:id="tblRezultati" prefHeight="420">
+                                <columns>
+                                    <TableColumn fx:id="colRezSp" text="SP" prefWidth="70"/>
+                                    <TableColumn fx:id="colRezGod" text="God" prefWidth="60"/>
+                                    <TableColumn fx:id="colRezBroj" text="Broj" prefWidth="70"/>
+                                    <TableColumn fx:id="colRezIme" text="Ime" prefWidth="150"/>
+                                    <TableColumn fx:id="colRezPrezime" text="Prezime" prefWidth="170"/>
+                                    <TableColumn fx:id="colRezUkupno" text="Ukupno" prefWidth="80"/>
+                                    <TableColumn fx:id="colRezOcena" text="Ocena" prefWidth="60"/>
+                                    <TableColumn fx:id="colRezIzasao" text="Izašao" prefWidth="70"/>
+                                    <TableColumn fx:id="colRezPonisteno" text="Poništeno" prefWidth="80"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+                </TabPane>
+            </SplitPane>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.raflab.studsluzbadesktopclient.controllers.StudentsSearchController"
+      spacing="10">
+
+    <padding>
+        <Insets top="12" right="12" bottom="12" left="12"/>
+    </padding>
+
+    <Label text="Pretraga studenata po podacima" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="12"/>
+            <ColumnConstraints percentWidth="30"/>
+            <ColumnConstraints percentWidth="12"/>
+            <ColumnConstraints percentWidth="30"/>
+            <ColumnConstraints percentWidth="8"/>
+            <ColumnConstraints percentWidth="8"/>
+        </columnConstraints>
+
+        <Label text="Ime:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfIme" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Prezime:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <TextField fx:id="tfPrezime" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+        <Label text="Stud. program:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfProgram" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Godina:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+        <TextField fx:id="tfGodina" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+        <Label text="Broj:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfBroj" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Page:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+        <TextField fx:id="tfPage" promptText="0" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+        <Label text="Size:" GridPane.rowIndex="2" GridPane.columnIndex="4"/>
+        <TextField fx:id="tfSize" promptText="10" GridPane.rowIndex="2" GridPane.columnIndex="5"/>
+    </GridPane>
+
+    <HBox spacing="8">
+        <Button text="Pretraži" onAction="#onSearch"/>
+    </HBox>
+
+    <TableView fx:id="tbl" prefHeight="520">
+        <columns>
+            <TableColumn fx:id="indeksColumn" text="Indeks" prefWidth="160"/>
+            <TableColumn fx:id="imeColumn" text="Ime" prefWidth="200"/>
+            <TableColumn fx:id="prezimeColumn" text="Prezime" prefWidth="220"/>
+            <TableColumn fx:id="godinaColumn" text="Godina studija" prefWidth="140"/>
+        </columns>
+    </TableView>
+
+</VBox>

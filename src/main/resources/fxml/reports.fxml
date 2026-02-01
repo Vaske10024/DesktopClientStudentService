@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      spacing="10"
+      fx:controller="org.raflab.studsluzbadesktopclient.controllers.ReportsController">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <!-- Meni opet NE treba ovde, već je u main.fxml
+    <fx:include source="../fxml/menu.fxml"/>
+    -->
+
+    <Label text="Izveštaji" styleClass="title"/>
+    <Label fx:id="lblInfo"/>
+
+</VBox>

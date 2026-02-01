@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.raflab.studsluzbadesktopclient.controllers.StudentsByIndexController"
+      spacing="10">
+
+    <padding>
+        <Insets top="12" right="12" bottom="12" left="12"/>
+    </padding>
+
+    <Label text="Pretraga studenta po broju indeksa" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="8">
+        <Label text="Broj indeksa:"/>
+        <TextField fx:id="tfIndeks" promptText="npr. RN 2023/123 ili RN23/123" HBox.hgrow="ALWAYS"/>
+        <Button text="Pretraži" onAction="#onSearch"/>
+        <Button fx:id="btnOpenProfile" text="Otvori profil" onAction="#onOpenProfile" disable="true"/>
+    </HBox>
+
+    <Label text="Rezultat:"/>
+    <TextArea fx:id="taResult" editable="false" wrapText="true" prefRowCount="18"/>
+
+</VBox>

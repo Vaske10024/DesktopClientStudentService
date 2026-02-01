@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.raflab.studsluzbadesktopclient.controllers.ProgramsController"
+      spacing="12">
+
+    <padding>
+        <Insets top="12" right="12" bottom="12" left="12"/>
+    </padding>
+
+    <Label text="Programi: Računarske nauke (ID=2) • Softversko inženjerstvo (ID=4)"
+           style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Izaberi program:"/>
+        <ComboBox fx:id="cbProgram" prefWidth="320"/>
+        <Label text="(ili ručno Program ID)"/>
+        <TextField fx:id="tfProgramId" promptText="npr. 2" prefWidth="80"/>
+        <Button text="Učitaj predmete" onAction="#loadPredmeti"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="lblProgramInfo" text=""/>
+    </HBox>
+
+    <TabPane prefHeight="700">
+        <tabs>
+
+            <!-- TAB: Predmeti na programu -->
+            <Tab text="Predmeti na programu" closable="false">
+                <BorderPane>
+                    <center>
+                        <TableView fx:id="tblPredmeti" prefHeight="520">
+                            <columns>
+                                <TableColumn fx:id="colPredmetId" text="Predmet ID" prefWidth="110"/>
+                                <TableColumn fx:id="colSifra" text="Šifra" prefWidth="120"/>
+                                <TableColumn fx:id="colPredmetNaziv" text="Naziv" prefWidth="360"/>
+                                <TableColumn fx:id="colEspb" text="ESPB" prefWidth="80"/>
+                                <TableColumn fx:id="colSemestar" text="Sem." prefWidth="70"/>
+                            </columns>
+                        </TableView>
+                    </center>
+
+                    <bottom>
+                        <VBox spacing="6">
+                            <padding>
+                                <Insets top="8" right="0" bottom="0" left="0"/>
+                            </padding>
+                            <Label text="Detalji selektovanog zapisa:"/>
+                            <TextArea fx:id="taOpis" editable="false" wrapText="true" prefRowCount="6"/>
+                            <Label text="Tip: Double-click na red -> automatski prebacuje Predmet ID u tab 'Prosek'."/>
+                        </VBox>
+                    </bottom>
+                </BorderPane>
+            </Tab>
+
+            <!-- TAB: Dodaj (DrziPredmet + semestar) -->
+            <Tab text="Dodaj na program" closable="false">
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="12" right="12" bottom="12" left="12"/>
+                    </padding>
+
+                    <Label text="Dodavanje 'Drži predmet' na izabrani program"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Filter (predmet/nastavnik/DP#):"/>
+                        <TextField fx:id="tfDpFilter" promptText="npr. Matematika / Petrović / 12" prefWidth="360"/>
+                        <Button text="Osveži listu" onAction="#loadDrziPredmeti"/>
+                    </HBox>
+
+                    <TableView fx:id="tblDrziPredmeti" prefHeight="420">
+                        <columns>
+                            <TableColumn fx:id="colDpAllId" text="DP ID" prefWidth="90"/>
+                            <TableColumn fx:id="colDpAllPredmet" text="Predmet" prefWidth="360"/>
+                            <TableColumn fx:id="colDpAllNastavnik" text="Nastavnik" prefWidth="260"/>
+                        </columns>
+                    </TableView>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Semestar (1..8)*:"/>
+                        <TextField fx:id="tfSemestar" promptText="npr. 3" prefWidth="90"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Sačuvaj na program" onAction="#addPredmetNaProgram"/>
+                    </HBox>
+
+                    <Label text="Napomena: bira se 'Drži predmet', a client dohvaća šifru predmeta (PredmetDTO) pa šalje ProgramPredmetCreateRequest."/>
+                </VBox>
+            </Tab>
+
+            <!-- TAB: Prosek -->
+            <Tab text="Prosek po predmetu" closable="false">
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="12" right="12" bottom="12" left="12"/>
+                    </padding>
+
+                    <Label text="Prosečna ocena na predmetu"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Predmet ID:"/>
+                        <TextField fx:id="tfPredmetId" promptText="npr. 101" prefWidth="100"/>
+                        <Label text="Od godine:"/>
+                        <TextField fx:id="tfFromYear" promptText="2018" prefWidth="90"/>
+                        <Label text="Do godine:"/>
+                        <TextField fx:id="tfToYear" promptText="2025" prefWidth="90"/>
+
+                        <Button text="Prikaži tabelu" onAction="#calcProsekTable"/>
+                        <Button text="Izveštaj (PDF)" onAction="#prosekReport"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblProsekTotal" text=""/>
+                    </HBox>
+
+                    <TableView fx:id="tblProsek" prefHeight="520">
+                        <columns>
+                            <TableColumn text="Godina" prefWidth="120">
+                                <cellValueFactory><PropertyValueFactory property="year"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn text="Prosek" prefWidth="200">
+                                <cellValueFactory><PropertyValueFactory property="avg"/></cellValueFactory>
+                            </TableColumn>
+                        </columns>
+                    </TableView>
+
+                    <Label text="Tabela radi tako što poziva API više puta (po jednoj godini), da bi prikaz bio u formi tabele."/>
+                </VBox>
+            </Tab>
+
+        </tabs>
+    </TabPane>
+
+</VBox>

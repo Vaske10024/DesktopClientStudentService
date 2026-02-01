@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="student_profile"
+              pageWidth="595"
+              pageHeight="842"
+              columnWidth="515"
+              leftMargin="40"
+              rightMargin="40"
+              topMargin="30"
+              bottomMargin="30"
+              uuid="9b6a6e2d-6e2a-4c23-9c23-1b8a5d7d2d41">
+
+    <!-- =======================
+         Stilovi (bez dodatnih modula)
+         ======================= -->
+    <style name="Title" fontName="DejaVu Sans" fontSize="16" isBold="true"/>
+    <style name="H1" fontName="DejaVu Sans" fontSize="12" isBold="true"/>
+    <style name="Label" fontName="DejaVu Sans" fontSize="9" isBold="true"/>
+    <style name="Text" fontName="DejaVu Sans" fontSize="9"/>
+    <style name="Small" fontName="DejaVu Sans" fontSize="8"/>
+
+    <!-- =======================
+         Parametri (isti kao u kontroleru)
+         ======================= -->
+    <parameter name="p_student" class="java.lang.String"/>
+    <parameter name="p_indeks" class="java.lang.String"/>
+    <parameter name="p_program" class="java.lang.String"/>
+    <parameter name="p_finansiranje" class="java.lang.String"/>
+    <parameter name="p_vaziOd" class="java.lang.String"/>
+    <parameter name="p_espb" class="java.lang.Integer"/>
+    <parameter name="p_prosek" class="java.lang.String"/>
+
+    <parameter name="p_jmbg" class="java.lang.String"/>
+    <parameter name="p_pol" class="java.lang.String"/>
+    <parameter name="p_datumRodjenja" class="java.lang.String"/>
+    <parameter name="p_mestoRodjenja" class="java.lang.String"/>
+    <parameter name="p_drzavaRodjenja" class="java.lang.String"/>
+    <parameter name="p_drzavljanstvo" class="java.lang.String"/>
+    <parameter name="p_nacionalnost" class="java.lang.String"/>
+
+    <parameter name="p_adresa" class="java.lang.String"/>
+    <parameter name="p_mestoPrebivalista" class="java.lang.String"/>
+    <parameter name="p_telMob" class="java.lang.String"/>
+    <parameter name="p_telFix" class="java.lang.String"/>
+    <parameter name="p_emailFak" class="java.lang.String"/>
+    <parameter name="p_emailPriv" class="java.lang.String"/>
+
+    <parameter name="p_brLK" class="java.lang.String"/>
+    <parameter name="p_izdaoLK" class="java.lang.String"/>
+    <parameter name="p_mestoStanovanja" class="java.lang.String"/>
+    <parameter name="p_adresaStanovanja" class="java.lang.String"/>
+
+    <parameter name="p_saldo" class="java.lang.String"/>
+
+    <!-- DataSources za tabele -->
+    <parameter name="dsPolozeni" class="net.sf.jasperreports.engine.JRDataSource"/>
+    <parameter name="dsNepolozeni" class="net.sf.jasperreports.engine.JRDataSource"/>
+    <parameter name="dsUpisiObnove" class="net.sf.jasperreports.engine.JRDataSource"/>
+    <parameter name="dsUplate" class="net.sf.jasperreports.engine.JRDataSource"/>
+
+    <!-- Subreport "template" fajlovi (kompajlirani .jasper) -->
+    <parameter name="srPolozeni" class="net.sf.jasperreports.engine.JasperReport"/>
+    <parameter name="srNepolozeni" class="net.sf.jasperreports.engine.JasperReport"/>
+    <parameter name="srUpisiObnove" class="net.sf.jasperreports.engine.JasperReport"/>
+    <parameter name="srUplate" class="net.sf.jasperreports.engine.JasperReport"/>
+
+    <queryString><![CDATA[]]></queryString>
+
+    <!-- Title -->
+    <title>
+        <band height="78">
+            <textField>
+                <reportElement x="0" y="0" width="515" height="22" style="Title"/>
+                <textFieldExpression><![CDATA["Izveštaj profila studenta"]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="0" y="26" width="515" height="18" style="H1"/>
+                <textFieldExpression><![CDATA[$P{p_student} + "  •  " + $P{p_indeks}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="0" y="46" width="515" height="14" style="Small"/>
+                <textFieldExpression><![CDATA[
+                    "Program: " + $P{p_program}
+                    + "   •   Finansiranje: " + $P{p_finansiranje}
+                    + "   •   Važi od: " + $P{p_vaziOd}
+                ]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="0" y="62" width="515" height="14" style="Small"/>
+                <textFieldExpression><![CDATA[
+                    "ESPB: " + String.valueOf($P{p_espb})
+                    + "   •   Prosek: " + $P{p_prosek}
+                ]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <!-- Page footer -->
+    <pageFooter>
+        <band height="18">
+            <textField>
+                <reportElement x="0" y="2" width="515" height="14" style="Small"/>
+                <textFieldExpression><![CDATA["Strana " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+    <!-- Summary: sve sekcije -->
+    <summary>
+        <band height="20" splitType="Stretch">
+
+            <!-- ============ Lični podaci ============ -->
+            <textField>
+                <reportElement x="0" y="0" width="515" height="16" style="H1"/>
+                <textFieldExpression><![CDATA["Lični podaci"]]></textFieldExpression>
+            </textField>
+
+            <frame>
+                <reportElement x="0" y="20" width="515" height="170"/>
+
+                <staticText><reportElement x="0" y="0" width="120" height="14" style="Label"/><text><![CDATA[JMBG:]]></text></staticText>
+                <textField><reportElement x="125" y="0" width="390" height="14" style="Text"/><textFieldExpression><![CDATA[$P{p_jmbg}]]></textFieldExpression></textField>
+
+                <staticText><reportElement x="0" y="16" width="120" height="14" style="Label"/><text><![CDATA[Pol:]]></text></staticText>
+                <textField><reportElement x="125" y="16" width="390" height="14" style="Text"/><textFieldExpression><![CDATA[$P{p_pol}]]></textFieldExpression></textField>
+
+                <staticText><reportElement x="0" y="32" width="120" height="14" style="Label"/><text><![CDATA[Datum rođenja:]]></text></staticText>
+                <textField><reportElement x="125" y="32" width="390" height="14" style="Text"/><textFieldExpression><![CDATA[$P{p_datumRodjenja}]]></textFieldExpression></textField>
+
+                <staticText><reportElement x="0" y="48" width="120" height="14" style="Label"/><text><![CDATA[Mesto rođenja:]]></text></staticText>
+                <textField><reportElement x="125" y="48" width="390" height="14" style="Text"/><textFieldExpression><![CDATA[$P{p_mestoRodjenja}]]></textFieldExpression></textField>
+
+                <staticText><reportElement x="0" y="64" width="120" height="14" style="Label"/><text><![CDATA[Država rođenja:]]></text></staticText>
+                <textField><reportElement x="125" y="64" width="390" height="14" style="Text"/><textFieldExpression><![CDATA[$P{p_drzavaRodjenja}]]></textFieldExpression></textField>
+
+                <staticText><reportElement x="0" y="80" width="120" height="14" style="Label"/><text><![CDATA[Državljanstvo:]]></text></staticText>
+                <textField><reportElement x="125" y="80" width="390" height="14" style="Text"/><textFieldExpression><![CDATA[$P{p_drzavljanstvo}]]></textFieldExpression></textField>
+
+                <staticText><reportElement x="0" y="96" width="120" height="14" style="Label"/><text><![CDATA[Nacionalnost:]]></text></staticText>
+                <textField><reportElement x="125" y="96" width="390" height="14" style="Text"/><textFieldExpression><![CDATA[$P{p_nacionalnost}]]></textFieldExpression></textField>
+
+                <staticText><reportElement x="0" y="112" width="120" height="14" style="Label"/><text><![CDATA[Adresa:]]></text></staticText>
+                <textField isStretchWithOverflow="true">
+                    <reportElement x="125" y="112" width="390" height="28" style="Text"/>
+                    <textFieldExpression><![CDATA[$P{p_adresa}]]></textFieldExpression>
+                </textField>
+
+                <staticText><reportElement x="0" y="144" width="120" height="14" style="Label"/><text><![CDATA[Mesto prebivališta:]]></text></staticText>
+                <textField><reportElement x="125" y="144" width="390" height="14" style="Text"/><textFieldExpression><![CDATA[$P{p_mestoPrebivalista}]]></textFieldExpression></textField>
+            </frame>
+
+            <!-- Kontakti -->
+            <frame>
+                <reportElement x="0" y="196" width="515" height="72"/>
+                <staticText><reportElement x="0" y="0" width="120" height="14" style="Label"/><text><![CDATA[Telefon (mob):]]></text></staticText>
+                <textField><reportElement x="125" y="0" width="390" height="14" style="Text"/><textFieldExpression><![CDATA[$P{p_telMob}]]></textFieldExpression></textField>
+
+                <staticText><reportElement x="0" y="16" width="120" height="14" style="Label"/><text><![CDATA[Telefon (fix):]]></text></staticText>
+                <textField><reportElement x="125" y="16" width="390" height="14" style="Text"/><textFieldExpression><![CDATA[$P{p_telFix}]]></textFieldExpression></textField>
+
+                <staticText><reportElement x="0" y="32" width="120" height="14" style="Label"/><text><![CDATA[Email (fak.):]]></text></staticText>
+                <textField><reportElement x="125" y="32" width="390" height="14" style="Text"/><textFieldExpression><![CDATA[$P{p_emailFak}]]></textFieldExpression></textField>
+
+                <staticText><reportElement x="0" y="48" width="120" height="14" style="Label"/><text><![CDATA[Email (priv.):]]></text></staticText>
+                <textField><reportElement x="125" y="48" width="390" height="14" style="Text"/><textFieldExpression><![CDATA[$P{p_emailPriv}]]></textFieldExpression></textField>
+            </frame>
+
+            <!-- LK / stanovanje -->
+            <frame>
+                <reportElement x="0" y="272" width="515" height="72"/>
+                <staticText><reportElement x="0" y="0" width="120" height="14" style="Label"/><text><![CDATA[Lična karta:]]></text></staticText>
+                <textField><reportElement x="125" y="0" width="390" height="14" style="Text"/><textFieldExpression><![CDATA[$P{p_brLK}]]></textFieldExpression></textField>
+
+                <staticText><reportElement x="0" y="16" width="120" height="14" style="Label"/><text><![CDATA[LK izdao:]]></text></staticText>
+                <textField><reportElement x="125" y="16" width="390" height="14" style="Text"/><textFieldExpression><![CDATA[$P{p_izdaoLK}]]></textFieldExpression></textField>
+
+                <staticText><reportElement x="0" y="32" width="120" height="14" style="Label"/><text><![CDATA[Mesto stanovanja:]]></text></staticText>
+                <textField><reportElement x="125" y="32" width="390" height="14" style="Text"/><textFieldExpression><![CDATA[$P{p_mestoStanovanja}]]></textFieldExpression></textField>
+
+                <staticText><reportElement x="0" y="48" width="120" height="14" style="Label"/><text><![CDATA[Adresa stanovanja:]]></text></staticText>
+                <textField><reportElement x="125" y="48" width="390" height="14" style="Text"/><textFieldExpression><![CDATA[$P{p_adresaStanovanja}]]></textFieldExpression></textField>
+            </frame>
+
+            <line>
+                <reportElement x="0" y="352" width="515" height="1" forecolor="#BBBBBB"/>
+            </line>
+
+            <!-- ============ Položeni (subreport) ============ -->
+            <staticText>
+                <reportElement x="0" y="362" width="515" height="16" style="H1"/>
+                <text><![CDATA[Položeni predmeti]]></text>
+            </staticText>
+
+            <subreport>
+                <reportElement x="0" y="382" width="515" height="120" positionType="Float" stretchType="RelativeToTallestObject"/>
+                <subreportParameter name="ds">
+                    <subreportParameterExpression><![CDATA[$P{dsPolozeni}]]></subreportParameterExpression>
+                </subreportParameter>
+                <dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.JREmptyDataSource(1)]]></dataSourceExpression>
+                <subreportExpression><![CDATA[$P{srPolozeni}]]></subreportExpression>
+            </subreport>
+
+            <!-- ============ Nepoloženi (subreport) ============ -->
+            <staticText>
+                <reportElement x="0" y="510" width="515" height="16" style="H1" positionType="Float"/>
+                <text><![CDATA[Nepoloženi predmeti]]></text>
+            </staticText>
+
+            <subreport>
+                <reportElement x="0" y="530" width="515" height="90" positionType="Float" stretchType="RelativeToTallestObject"/>
+                <subreportParameter name="ds">
+                    <subreportParameterExpression><![CDATA[$P{dsNepolozeni}]]></subreportParameterExpression>
+                </subreportParameter>
+                <dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.JREmptyDataSource(1)]]></dataSourceExpression>
+                <subreportExpression><![CDATA[$P{srNepolozeni}]]></subreportExpression>
+            </subreport>
+
+            <!-- ============ Upisi/Obnove (subreport) ============ -->
+            <staticText>
+                <reportElement x="0" y="630" width="515" height="16" style="H1" positionType="Float"/>
+                <text><![CDATA[Upisi / obnove]]></text>
+            </staticText>
+
+            <subreport>
+                <reportElement x="0" y="650" width="515" height="80" positionType="Float" stretchType="RelativeToTallestObject"/>
+                <subreportParameter name="ds">
+                    <subreportParameterExpression><![CDATA[$P{dsUpisiObnove}]]></subreportParameterExpression>
+                </subreportParameter>
+                <dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.JREmptyDataSource(1)]]></dataSourceExpression>
+                <subreportExpression><![CDATA[$P{srUpisiObnove}]]></subreportExpression>
+            </subreport>
+
+            <!-- ============ Uplate (saldo + subreport) ============ -->
+            <staticText>
+                <reportElement x="0" y="740" width="515" height="16" style="H1" positionType="Float"/>
+                <text><![CDATA[Uplate]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="0" y="758" width="515" height="14" style="Small" positionType="Float"/>
+                <textFieldExpression><![CDATA[$P{p_saldo}]]></textFieldExpression>
+            </textField>
+
+            <subreport>
+                <reportElement x="0" y="776" width="515" height="90" positionType="Float" stretchType="RelativeToTallestObject"/>
+                <subreportParameter name="ds">
+                    <subreportParameterExpression><![CDATA[$P{dsUplate}]]></subreportParameterExpression>
+                </subreportParameter>
+                <dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.JREmptyDataSource(1)]]></dataSourceExpression>
+                <subreportExpression><![CDATA[$P{srUplate}]]></subreportExpression>
+            </subreport>
+
+        </band>
+    </summary>
+
+</jasperReport>

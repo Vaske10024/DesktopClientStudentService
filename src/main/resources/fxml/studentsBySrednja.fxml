@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.raflab.studsluzbadesktopclient.controllers.StudentsBySrednjaController"
+      spacing="10">
+
+    <padding>
+        <Insets top="12" right="12" bottom="12" left="12"/>
+    </padding>
+
+    <Label text="Pretraga studenata po srednjoj školi" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="8">
+        <Label text="Srednja škola:"/>
+        <TextField fx:id="tfNaziv" promptText="npr. Gimnazija 'Svetozar Marković'" HBox.hgrow="ALWAYS"/>
+        <Button text="Pretraži" onAction="#onSearch"/>
+    </HBox>
+
+    <SplitPane dividerPositions="0.45">
+        <VBox spacing="6">
+            <padding>
+                <Insets top="6" right="6" bottom="6" left="6"/>
+            </padding>
+            <Label text="Rezultati:"/>
+            <ListView fx:id="lvResults"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <padding>
+                <Insets top="6" right="6" bottom="6" left="6"/>
+            </padding>
+            <Label text="Detalji:"/>
+            <TextArea fx:id="taDetails" editable="false" wrapText="true"/>
+        </VBox>
+    </SplitPane>
+
+</VBox>

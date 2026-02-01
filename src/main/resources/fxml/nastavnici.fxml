@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.raflab.studsluzbadesktopclient.controllers.NastavniciController">
+
+    <top>
+        <HBox spacing="10" styleClass="page-header" BorderPane.alignment="CENTER">
+            <VBox>
+                <Label text="Nastavnici" styleClass="page-title"/>
+                <Label text="Dodavanje nastavnika, predmeta i dodela držanja predmeta (drži predmet)." styleClass="page-subtitle"/>
+            </VBox>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
+
+            <!-- TAB 1: Nastavnici -->
+            <Tab text="Nastavnici">
+                <SplitPane dividerPositions="0.55">
+                    <items>
+
+                        <!-- Levo: lista + pretraga -->
+                        <VBox spacing="10">
+                            <padding>
+                                <Insets top="12" right="12" bottom="12" left="12"/>
+                            </padding>
+
+                            <TitledPane text="Pretraga" expanded="true">
+                                <content>
+                                    <GridPane hgap="10" vgap="8">
+                                        <padding>
+                                            <Insets top="10" right="10" bottom="10" left="10"/>
+                                        </padding>
+
+                                        <columnConstraints>
+                                            <ColumnConstraints percentWidth="25"/>
+                                            <ColumnConstraints percentWidth="75"/>
+                                        </columnConstraints>
+
+                                        <Label text="Ime:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                        <TextField fx:id="tfSearchIme" promptText="npr. Marko"
+                                                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                        <Label text="Prezime:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                        <TextField fx:id="tfSearchPrezime" promptText="npr. Marković"
+                                                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                        <HBox spacing="10" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                                            <Button text="Pretraži" onAction="#onSearchNastavnici" styleClass="primary-button"/>
+                                            <Button text="Prikaži sve" onAction="#onLoadNastavnici"/>
+                                        </HBox>
+                                    </GridPane>
+                                </content>
+                            </TitledPane>
+
+                            <TitledPane text="Lista nastavnika" expanded="true" VBox.vgrow="ALWAYS">
+                                <content>
+                                    <VBox spacing="8" VBox.vgrow="ALWAYS">
+                                        <padding>
+                                            <Insets top="10" right="10" bottom="10" left="10"/>
+                                        </padding>
+
+                                        <TableView fx:id="tableNastavnici" VBox.vgrow="ALWAYS">
+                                            <columns>
+                                                <TableColumn text="ID" prefWidth="70" fx:id="colNastId"/>
+                                                <TableColumn text="Ime" prefWidth="160" fx:id="colNastIme"/>
+                                                <TableColumn text="Prezime" prefWidth="180" fx:id="colNastPrezime"/>
+                                                <TableColumn text="Email" prefWidth="240" fx:id="colNastEmail"/>
+                                            </columns>
+                                        </TableView>
+
+                                        <HBox spacing="10">
+                                            <Button text="Osveži" onAction="#onLoadNastavnici"/>
+                                            <Label fx:id="lblNastavniciStatus" text="" styleClass="status-label"/>
+                                        </HBox>
+                                    </VBox>
+                                </content>
+                            </TitledPane>
+                        </VBox>
+
+                        <!-- Desno: forma -->
+                        <ScrollPane fitToWidth="true">
+                            <VBox spacing="12" prefWidth="420">
+                                <padding>
+                                    <Insets top="12" right="12" bottom="12" left="12"/>
+                                </padding>
+
+                                <Label text="Dodaj nastavnika" styleClass="section-title"/>
+
+                                <GridPane hgap="10" vgap="10" styleClass="form-grid">
+                                    <padding>
+                                        <Insets top="10" right="10" bottom="10" left="10"/>
+                                    </padding>
+
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="35"/>
+                                        <ColumnConstraints percentWidth="65"/>
+                                    </columnConstraints>
+
+                                    <Label text="Ime *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="tfIme" promptText="Ime" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                    <Label text="Prezime *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="tfPrezime" promptText="Prezime" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                    <Label text="Srednje ime *" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="tfSrednjeIme" promptText="Srednje ime" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                    <Label text="Email *" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="tfEmail" promptText="email@domen.com" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                </GridPane>
+
+                                <TitledPane text="Dodatno (opciono)" expanded="false">
+                                    <content>
+                                        <GridPane hgap="10" vgap="10" styleClass="form-grid">
+                                            <padding>
+                                                <Insets top="10" right="10" bottom="10" left="10"/>
+                                            </padding>
+
+                                            <columnConstraints>
+                                                <ColumnConstraints percentWidth="35"/>
+                                                <ColumnConstraints percentWidth="65"/>
+                                            </columnConstraints>
+
+                                            <Label text="Telefon" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="tfTelefon" promptText="+381..." GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                            <Label text="Adresa" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="tfAdresa" promptText="Ulica i broj" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                            <Label text="Datum rođenja" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                            <DatePicker fx:id="dpDatumRodjenja" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                            <Label text="Pol" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                            <ChoiceBox fx:id="cbPol" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                                            <Label text="JMBG" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="tfJmbg" promptText="13 cifara" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                                        </GridPane>
+                                    </content>
+                                </TitledPane>
+
+                                <HBox spacing="10">
+                                    <Button text="Dodaj nastavnika" onAction="#onCreateNastavnik" styleClass="primary-button"/>
+                                    <Button text="Očisti" onAction="#onClearNastavnikForm"/>
+                                </HBox>
+
+                                <Label fx:id="lblNastavnikFormStatus" text="" styleClass="status-label"/>
+                            </VBox>
+                        </ScrollPane>
+
+                    </items>
+                </SplitPane>
+            </Tab>
+
+            <!-- TAB 2: Predmeti -->
+            <Tab text="Predmeti">
+                <SplitPane dividerPositions="0.55">
+                    <items>
+
+                        <!-- Levo: lista + filter -->
+                        <VBox spacing="10">
+                            <padding>
+                                <Insets top="12" right="12" bottom="12" left="12"/>
+                            </padding>
+
+                            <TitledPane text="Filter" expanded="true">
+                                <content>
+                                    <HBox spacing="10">
+                                        <padding>
+                                            <Insets top="10" right="10" bottom="10" left="10"/>
+                                        </padding>
+                                        <TextField fx:id="tfPredmetFilter" promptText="Filter: šifra/naziv..." HBox.hgrow="ALWAYS"/>
+                                        <Button text="Osveži" onAction="#onLoadPredmeti"/>
+                                    </HBox>
+                                </content>
+                            </TitledPane>
+
+                            <TitledPane text="Lista predmeta" expanded="true" VBox.vgrow="ALWAYS">
+                                <content>
+                                    <VBox spacing="8" VBox.vgrow="ALWAYS">
+                                        <padding>
+                                            <Insets top="10" right="10" bottom="10" left="10"/>
+                                        </padding>
+
+                                        <TableView fx:id="tablePredmeti" VBox.vgrow="ALWAYS">
+                                            <columns>
+                                                <TableColumn text="ID" prefWidth="70" fx:id="colPredId"/>
+                                                <TableColumn text="Šifra" prefWidth="110" fx:id="colPredSifra"/>
+                                                <TableColumn text="Naziv" prefWidth="260" fx:id="colPredNaziv"/>
+                                                <TableColumn text="ESPB" prefWidth="80" fx:id="colPredEspb"/>
+                                                <TableColumn text="Program" prefWidth="120" fx:id="colPredProgram"/>
+                                            </columns>
+                                        </TableView>
+
+                                        <HBox spacing="10">
+                                            <Label fx:id="lblPredmetiStatus" text="" styleClass="status-label"/>
+                                        </HBox>
+                                    </VBox>
+                                </content>
+                            </TitledPane>
+                        </VBox>
+
+                        <!-- Desno: forma -->
+                        <ScrollPane fitToWidth="true">
+                            <VBox spacing="12" prefWidth="420">
+                                <padding>
+                                    <Insets top="12" right="12" bottom="12" left="12"/>
+                                </padding>
+
+                                <Label text="Dodaj predmet" styleClass="section-title"/>
+
+                                <GridPane hgap="10" vgap="10" styleClass="form-grid">
+                                    <padding>
+                                        <Insets top="10" right="10" bottom="10" left="10"/>
+                                    </padding>
+
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="35"/>
+                                        <ColumnConstraints percentWidth="65"/>
+                                    </columnConstraints>
+
+                                    <Label text="Šifra *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="tfSifra" promptText="npr. MAT101" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                    <Label text="Naziv *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="tfNaziv" promptText="Naziv predmeta" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                    <Label text="ESPB" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="tfEspb" promptText="npr. 6" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                    <Label text="Program ID" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="tfProgramId" promptText="opciono" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                                    <Label text="Opis" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                    <TextArea fx:id="taOpis" promptText="Opis predmeta" prefRowCount="4"
+                                              GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                                    <Label text="Obavezan" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                                    <CheckBox fx:id="cbObavezan" selected="true" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                                </GridPane>
+
+                                <HBox spacing="10">
+                                    <Button text="Dodaj predmet" onAction="#onCreatePredmet" styleClass="primary-button"/>
+                                    <Button text="Očisti" onAction="#onClearPredmetForm"/>
+                                </HBox>
+
+                                <Label fx:id="lblPredmetFormStatus" text="" styleClass="status-label"/>
+                            </VBox>
+                        </ScrollPane>
+
+                    </items>
+                </SplitPane>
+            </Tab>
+
+            <!-- TAB 3: Drži predmet -->
+            <Tab text="Drži predmet">
+                <VBox spacing="12" VBox.vgrow="ALWAYS">
+                    <padding>
+                        <Insets top="12" right="12" bottom="12" left="12"/>
+                    </padding>
+
+                    <TitledPane text="Dodela (drži predmet)" expanded="true">
+                        <content>
+                            <GridPane hgap="10" vgap="10" styleClass="form-grid">
+                                <padding>
+                                    <Insets top="10" right="10" bottom="10" left="10"/>
+                                </padding>
+
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="20"/>
+                                    <ColumnConstraints percentWidth="80"/>
+                                </columnConstraints>
+
+                                <Label text="Predmet *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="cbDrziPredmet" promptText="Izaberi predmet"
+                                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                <Label text="Nastavnik *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="cbDrziNastavnik" promptText="Izaberi nastavnika"
+                                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                <Label text="Šk. godina ID" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <TextField fx:id="tfSkolskaGodinaId" promptText="prazno = aktivna"
+                                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                <HBox spacing="10" GridPane.rowIndex="3" GridPane.columnIndex="1">
+                                    <Button text="Dodeli" onAction="#onCreateDrziPredmet" styleClass="primary-button"/>
+                                    <Button text="Očisti" onAction="#onClearDrziForm"/>
+                                    <Button text="Osveži listu" onAction="#onLoadDrziPredmet"/>
+                                    <Label fx:id="lblDrziStatus" text="" styleClass="status-label"/>
+                                </HBox>
+                            </GridPane>
+                        </content>
+                    </TitledPane>
+
+                    <TitledPane text="Aktivne dodele (drži predmet)" expanded="true" VBox.vgrow="ALWAYS">
+                        <content>
+                            <TableView fx:id="tableDrziPredmet" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn text="ID" prefWidth="70" fx:id="colDrziId"/>
+                                    <TableColumn text="Predmet" prefWidth="300" fx:id="colDrziPredmet"/>
+                                    <TableColumn text="Nastavnik" prefWidth="280" fx:id="colDrziNastavnik"/>
+                                    <TableColumn text="Akcije" prefWidth="120" fx:id="colDrziAkcije"/>
+                                </columns>
+                            </TableView>
+                        </content>
+                    </TitledPane>
+
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+</BorderPane>

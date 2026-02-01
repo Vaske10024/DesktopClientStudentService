@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.raflab.studsluzbadesktopclient.controllers.StudentProfileController">
+
+    <top>
+        <fx:include source="menu.fxml"/>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <VBox spacing="4">
+                    <Label fx:id="lblHeader" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                    <HBox spacing="12">
+                        <Label fx:id="lblEspb"/>
+                        <Label fx:id="lblProsek"/>
+                        <Label fx:id="lblIndeksMeta"/>
+                    </HBox>
+                </VBox>
+
+
+                <Button text="Upis" onAction="#izvrsiUpis"/>
+                <Button text="Obnova" onAction="#izvrsiObnovu"/>
+                <Button text="Uplata" onAction="#dodajUplatu"/>
+                <Button text="Štampaj profil" onAction="#stampajProfil"/>
+
+            </HBox>
+
+            <TabPane prefHeight="680">
+
+                <tabs>
+                    <!-- LIČNI PODACI -->
+                    <Tab text="Lični podaci">
+                        <ScrollPane fitToWidth="true">
+                            <content>
+                                <GridPane hgap="12" vgap="8">
+                                    <padding>
+                                        <Insets top="12" right="12" bottom="12" left="12"/>
+                                    </padding>
+
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="20"/>
+                                        <ColumnConstraints percentWidth="80"/>
+                                    </columnConstraints>
+
+                                    <Label text="Ime i prezime:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblImePrezime" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                    <Label text="JMBG:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblJmbg" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                    <Label text="Pol:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblPol" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                    <Label text="Datum rođenja:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblDatumRodjenja" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                                    <Label text="Mesto rođenja:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblMestoRodjenja" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                                    <Label text="Država rođenja:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblDrzavaRodjenja" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                                    <Label text="Državljanstvo:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblDrzavljanstvo" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                                    <Label text="Nacionalnost:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblNacionalnost" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+                                    <Separator GridPane.rowIndex="8" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+
+                                    <Label text="Adresa (prebivalište):" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblAdresa" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+
+                                    <Label text="Mesto prebivališta:" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblMestoPrebivalista" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+
+                                    <Label text="Telefon (mob):" GridPane.rowIndex="11" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblTelMob" GridPane.rowIndex="11" GridPane.columnIndex="1"/>
+
+                                    <Label text="Telefon (fix):" GridPane.rowIndex="12" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblTelFix" GridPane.rowIndex="12" GridPane.columnIndex="1"/>
+
+                                    <Label text="Email (fakultet):" GridPane.rowIndex="13" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblEmailFak" GridPane.rowIndex="13" GridPane.columnIndex="1"/>
+
+                                    <Label text="Email (privatni):" GridPane.rowIndex="14" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblEmailPriv" GridPane.rowIndex="14" GridPane.columnIndex="1"/>
+
+                                    <Separator GridPane.rowIndex="15" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+
+                                    <Label text="Lična karta:" GridPane.rowIndex="16" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblBrLK" GridPane.rowIndex="16" GridPane.columnIndex="1"/>
+
+                                    <Label text="LK izdao:" GridPane.rowIndex="17" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblIzdaoLK" GridPane.rowIndex="17" GridPane.columnIndex="1"/>
+
+                                    <Label text="Mesto stanovanja:" GridPane.rowIndex="18" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblMestoStanovanja" GridPane.rowIndex="18" GridPane.columnIndex="1"/>
+
+                                    <Label text="Adresa stanovanja:" GridPane.rowIndex="19" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblAdresaStanovanja" GridPane.rowIndex="19" GridPane.columnIndex="1"/>
+                                </GridPane>
+                            </content>
+                        </ScrollPane>
+                    </Tab>
+
+                    <!-- POLOŽENI -->
+                    <Tab text="Položeni">
+                        <TableView fx:id="tblPolozeni">
+                            <columns>
+                                <TableColumn text="Šifra" prefWidth="100">
+                                    <cellValueFactory><PropertyValueFactory property="sifra"/></cellValueFactory>
+                                </TableColumn>
+                                <TableColumn text="Predmet" prefWidth="320">
+                                    <cellValueFactory><PropertyValueFactory property="naziv"/></cellValueFactory>
+                                </TableColumn>
+                                <TableColumn text="Ocena" prefWidth="80">
+                                    <cellValueFactory><PropertyValueFactory property="ocena"/></cellValueFactory>
+                                </TableColumn>
+                                <TableColumn text="Način" prefWidth="100">
+                                    <cellValueFactory><PropertyValueFactory property="nacin"/></cellValueFactory>
+                                </TableColumn>
+                                <TableColumn text="Datum" prefWidth="140">
+                                    <cellValueFactory><PropertyValueFactory property="datum"/></cellValueFactory>
+                                </TableColumn>
+                            </columns>
+                        </TableView>
+                    </Tab>
+
+                    <!-- NEPOLOŽENI -->
+                    <Tab text="Nepoloženi">
+                        <TableView fx:id="tblNepolozeni">
+                            <columns>
+                                <TableColumn text="Šifra" prefWidth="100">
+                                    <cellValueFactory><PropertyValueFactory property="sifra"/></cellValueFactory>
+                                </TableColumn>
+                                <TableColumn text="Predmet" prefWidth="420">
+                                    <cellValueFactory><PropertyValueFactory property="naziv"/></cellValueFactory>
+                                </TableColumn>
+                                <TableColumn text="ESPB" prefWidth="80">
+                                    <cellValueFactory><PropertyValueFactory property="espb"/></cellValueFactory>
+                                </TableColumn>
+                            </columns>
+                        </TableView>
+                    </Tab>
+
+                    <!-- UPISI/OBNOVE -->
+                    <Tab text="Upisi / obnove">
+                        <SplitPane dividerPositions="0.5">
+                            <VBox spacing="6">
+                                <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+                                <Label text="Upisi"/>
+                                <TableView fx:id="tblUpisi">
+                                    <columns>
+                                        <TableColumn text="Godina" prefWidth="120">
+                                            <cellValueFactory><PropertyValueFactory property="godina"/></cellValueFactory>
+                                        </TableColumn>
+                                        <TableColumn text="Datum" prefWidth="140">
+                                            <cellValueFactory><PropertyValueFactory property="datum"/></cellValueFactory>
+                                        </TableColumn>
+                                        <TableColumn text="Napomena" prefWidth="360">
+                                            <cellValueFactory><PropertyValueFactory property="napomena"/></cellValueFactory>
+                                        </TableColumn>
+                                    </columns>
+                                </TableView>
+                            </VBox>
+
+                            <VBox spacing="6">
+                                <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+                                <Label text="Obnove"/>
+                                <TableView fx:id="tblObnove">
+                                    <columns>
+                                        <TableColumn text="Godina" prefWidth="120">
+                                            <cellValueFactory><PropertyValueFactory property="godina"/></cellValueFactory>
+                                        </TableColumn>
+                                        <TableColumn text="Datum" prefWidth="140">
+                                            <cellValueFactory><PropertyValueFactory property="datum"/></cellValueFactory>
+                                        </TableColumn>
+                                        <TableColumn text="Napomena" prefWidth="360">
+                                            <cellValueFactory><PropertyValueFactory property="napomena"/></cellValueFactory>
+                                        </TableColumn>
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                        </SplitPane>
+                    </Tab>
+
+                    <!-- UPLATE -->
+                    <Tab text="Uplate">
+                        <VBox spacing="8">
+                            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                            <Label fx:id="lblSaldo"/>
+                            <TableView fx:id="tblUplate">
+                                <columns>
+                                    <TableColumn text="ID" prefWidth="80"><cellValueFactory><PropertyValueFactory property="id"/></cellValueFactory></TableColumn>
+                                    <TableColumn text="Datum" prefWidth="160"><cellValueFactory><PropertyValueFactory property="datum"/></cellValueFactory></TableColumn>
+                                    <TableColumn text="Iznos RSD" prefWidth="140"><cellValueFactory><PropertyValueFactory property="iznosRsd"/></cellValueFactory></TableColumn>
+                                    <TableColumn text="Kurs EUR" prefWidth="140"><cellValueFactory><PropertyValueFactory property="srednjiKursEur"/></cellValueFactory></TableColumn>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+
+                </tabs>
+            </TabPane>
+
+        </VBox>
+    </center>
+</BorderPane>

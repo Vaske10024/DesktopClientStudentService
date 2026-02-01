@@ -1,0 +1,85 @@
+/* Root / base */
+.root {
+    -fx-font-family: "Segoe UI", "Inter", "Arial";
+    -fx-font-size: 13px;
+}
+
+/* Header */
+.page-header {
+    -fx-padding: 14 16 14 16;
+    -fx-background-color: #f7f8fb;
+    -fx-border-color: #e6e8ef;
+    -fx-border-width: 0 0 1 0;
+}
+
+.page-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: 700;
+}
+
+.page-subtitle {
+    -fx-opacity: 0.75;
+}
+
+/* Section title */
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: 700;
+}
+
+/* Forms */
+.form-grid {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e6e8ef;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+/* Buttons */
+.button {
+    -fx-cursor: hand;
+}
+
+.primary-button {
+    -fx-background-color: #2f6fed;
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-background-radius: 10;
+    -fx-padding: 8 14 8 14;
+}
+
+.primary-button:hover {
+    -fx-opacity: 0.92;
+}
+
+.danger-button {
+    -fx-background-color: #e04b4b;
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-background-radius: 10;
+    -fx-padding: 6 12 6 12;
+}
+
+.danger-button:hover {
+    -fx-opacity: 0.92;
+}
+
+/* Status label */
+.status-label {
+    -fx-opacity: 0.85;
+}
+
+/* Tables */
+.table-view {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #e6e8ef;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #f3f5fa;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-border-color: #e6e8ef;
+}

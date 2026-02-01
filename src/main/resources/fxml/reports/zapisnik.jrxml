@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+              http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="ZapisnikIspita"
+              pageWidth="595" pageHeight="842"
+              columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+
+    <parameter name="ISPIT_ID" class="java.lang.Long"/>
+    <parameter name="DATUM" class="java.lang.String"/>
+    <parameter name="VREME" class="java.lang.String"/>
+
+    <field name="rb" class="java.lang.Integer"/>
+    <field name="sp" class="java.lang.String"/>
+    <field name="godina" class="java.lang.Integer"/>
+    <field name="broj" class="java.lang.Integer"/>
+    <field name="ime" class="java.lang.String"/>
+    <field name="prezime" class="java.lang.String"/>
+    <field name="predispit" class="java.lang.Integer"/>
+    <field name="ispit" class="java.lang.Integer"/>
+    <field name="ukupno" class="java.lang.Integer"/>
+    <field name="ocena" class="java.lang.Integer"/>
+    <field name="napomena" class="java.lang.String"/>
+
+    <title>
+        <band height="70">
+            <staticText>
+                <reportElement x="0" y="0" width="555" height="22"/>
+                <text><![CDATA[Zapisnik sa ispita]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="24" width="555" height="16"/>
+                <textFieldExpression><![CDATA["Ispit ID: " + $P{ISPIT_ID}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="0" y="42" width="555" height="16"/>
+                <textFieldExpression><![CDATA["Datum/Vreme: " + $P{DATUM} + " " + $P{VREME}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="18">
+            <staticText><reportElement x="0"   y="0" width="28"  height="18"/><text><![CDATA[Rb]]></text></staticText>
+            <staticText><reportElement x="28"  y="0" width="40"  height="18"/><text><![CDATA[SP]]></text></staticText>
+            <staticText><reportElement x="68"  y="0" width="35"  height="18"/><text><![CDATA[God]]></text></staticText>
+            <staticText><reportElement x="103" y="0" width="45"  height="18"/><text><![CDATA[Broj]]></text></staticText>
+            <staticText><reportElement x="148" y="0" width="90"  height="18"/><text><![CDATA[Ime]]></text></staticText>
+            <staticText><reportElement x="238" y="0" width="95"  height="18"/><text><![CDATA[Prezime]]></text></staticText>
+            <staticText><reportElement x="333" y="0" width="45"  height="18"/><text><![CDATA[Pred]]></text></staticText>
+            <staticText><reportElement x="378" y="0" width="40"  height="18"/><text><![CDATA[Isp]]></text></staticText>
+            <staticText><reportElement x="418" y="0" width="45"  height="18"/><text><![CDATA[Uk]]></text></staticText>
+            <staticText><reportElement x="463" y="0" width="35"  height="18"/><text><![CDATA[Oc]]></text></staticText>
+            <staticText><reportElement x="498" y="0" width="57"  height="18"/><text><![CDATA[Nap]]></text></staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="16">
+            <textField><reportElement x="0"   y="0" width="28" height="16"/><textFieldExpression><![CDATA[$F{rb}]]></textFieldExpression></textField>
+            <textField><reportElement x="28"  y="0" width="40" height="16"/><textFieldExpression><![CDATA[$F{sp}]]></textFieldExpression></textField>
+            <textField><reportElement x="68"  y="0" width="35" height="16"/><textFieldExpression><![CDATA[$F{godina}]]></textFieldExpression></textField>
+            <textField><reportElement x="103" y="0" width="45" height="16"/><textFieldExpression><![CDATA[$F{broj}]]></textFieldExpression></textField>
+            <textField><reportElement x="148" y="0" width="90" height="16"/><textFieldExpression><![CDATA[$F{ime}]]></textFieldExpression></textField>
+            <textField><reportElement x="238" y="0" width="95" height="16"/><textFieldExpression><![CDATA[$F{prezime}]]></textFieldExpression></textField>
+            <textField><reportElement x="333" y="0" width="45" height="16"/><textFieldExpression><![CDATA[$F{predispit}]]></textFieldExpression></textField>
+            <textField><reportElement x="378" y="0" width="40" height="16"/><textFieldExpression><![CDATA[$F{ispit}]]></textFieldExpression></textField>
+            <textField><reportElement x="418" y="0" width="45" height="16"/><textFieldExpression><![CDATA[$F{ukupno}]]></textFieldExpression></textField>
+            <textField><reportElement x="463" y="0" width="35" height="16"/><textFieldExpression><![CDATA[$F{ocena}]]></textFieldExpression></textField>
+            <textField><reportElement x="498" y="0" width="57" height="16"/><textFieldExpression><![CDATA[$F{napomena}]]></textFieldExpression></textField>
+        </band>
+    </detail>
+
+</jasperReport>

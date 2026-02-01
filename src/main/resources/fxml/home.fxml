@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<StackPane xmlns:fx="http://javafx.com/fxml" styleClass="home-pane">
+    <Label text="Dobro dosli u Studentsku sluzbu" styleClass="title"/>
+</StackPane>

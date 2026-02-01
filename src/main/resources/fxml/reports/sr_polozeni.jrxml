@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="sr_polozeni"
+              pageWidth="515"
+              pageHeight="842"
+              columnWidth="515"
+              leftMargin="0"
+              rightMargin="0"
+              topMargin="0"
+              bottomMargin="0"
+              whenNoDataType="AllSectionsNoDetail"
+              uuid="a2222222-2222-2222-2222-222222222222">
+
+    <style name="TH" fontName="SansSerif" fontSize="9" isBold="true"/>
+    <style name="TD" fontName="SansSerif" fontSize="9"/>
+
+    <field name="sifra" class="java.lang.String"/>
+    <field name="naziv" class="java.lang.String"/>
+    <field name="ocena" class="java.lang.Integer"/>
+    <field name="nacin" class="java.lang.String"/>
+    <field name="datum" class="java.lang.Object"/>
+
+    <columnHeader>
+        <band height="18">
+            <staticText><reportElement x="0" y="0" width="70" height="18" style="TH"/><text><![CDATA[Šifra]]></text></staticText>
+            <staticText><reportElement x="70" y="0" width="275" height="18" style="TH"/><text><![CDATA[Predmet]]></text></staticText>
+            <staticText><reportElement x="345" y="0" width="45" height="18" style="TH"/><text><![CDATA[Ocena]]></text></staticText>
+            <staticText><reportElement x="390" y="0" width="60" height="18" style="TH"/><text><![CDATA[Način]]></text></staticText>
+            <staticText><reportElement x="450" y="0" width="65" height="18" style="TH"/><text><![CDATA[Datum]]></text></staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="16" splitType="Stretch">
+            <textField><reportElement x="0" y="0" width="70" height="16" style="TD"/><textFieldExpression><![CDATA[$F{sifra}]]></textFieldExpression></textField>
+            <textField><reportElement x="70" y="0" width="275" height="16" style="TD"/><textFieldExpression><![CDATA[$F{naziv}]]></textFieldExpression></textField>
+            <textField><reportElement x="345" y="0" width="45" height="16" style="TD"/><textFieldExpression><![CDATA[$F{ocena} == null ? "" : String.valueOf($F{ocena})]]></textFieldExpression></textField>
+            <textField><reportElement x="390" y="0" width="60" height="16" style="TD"/><textFieldExpression><![CDATA[$F{nacin}]]></textFieldExpression></textField>
+            <textField><reportElement x="450" y="0" width="65" height="16" style="TD"/><textFieldExpression><![CDATA[$F{datum} == null ? "" : $F{datum}.toString()]]></textFieldExpression></textField>
+        </band>
+    </detail>
+
+</jasperReport>
